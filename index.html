@@ -546,6 +546,7 @@ cd PoincAIre</code></pre>
                     <button class="side-tab-button" onclick="openSideTab(event, 'ex-entropy')">Entropy Map</button>
                     <button class="side-tab-button" onclick="openSideTab(event, 'ex-probability')">Probability Maps</button>
                     <button class="side-tab-button" onclick="openSideTab(event, 'ex-pss')">PSS Maps</button>
+                    <button class="side-tab-button" onclick="openSideTab(event, 'ex-resonance')">Type of Ressonance</button>
                 </div>
 
                 <!-- DYNAMICAL MAP TAB -->
@@ -749,10 +750,19 @@ plt.<span class="f">close</span>()</code></pre>
                 <div id="ex-pss" class="side-tab-panel">
                     <div class="example-block">
                         <h3>Example 4: Generating Poincaré Surface of Section (PSS) Maps</h3>
-                        <p>This example demonstrates how to perform visual classification of Poincaré surface-of-section (PSS) maps using a convolutional neural network (CNN) model.
-The script loads an input file containing four columns corresponding to time, true anomaly ($f$), angular parameter $\theta$, and $\dot{\theta}$. The data are obtained from numerical integrations performed for 40 different initial conditions, with 1,000 PSS points generated for each initial condition.
-Thus, the input file contains a total of 40,000 lines. The data are organized sequentially, with the first 1,000 lines corresponding to the first initial condition, the next 1,000 lines corresponding to the second initial condition, and so on until all 40 initial conditions have been processed.
-For each initial condition, the corresponding $(\theta, \dot{\theta})$ points are extracted and converted into an image representation of the Poincaré surface of section. These images are then provided as input to the trained CNN model, which predicts the dynamical class of each initial condition: resonant, circulation, or chaos.</p>
+                        <p>This example demonstrates how to perform image classification of Poincaré Surface of Section (PSS) maps using a convolutional neural network (CNN) model. The script loads an input file containing four columns: time, true anomaly ($f$), angular orientation ($\theta$), and angular velocity ($\dot{\theta}$). These data come from numerical integrations performed for 40 different initial conditions, where each initial condition is stored in a block of 1,001 lines, the first line holds the initial condition itself, and the following 1,000 lines hold the resulting PSS points. For each initial condition, the script extracts the corresponding $(\theta, \dot{\theta})$ points and converts them into an image representation of the PSS curve. These images are then fed into the CNN model, which predicts the dynamical class of each trajectory: <strong>resonant</strong>, <strong>circulation</strong>, or <strong>chaos</strong>.</p>
+
+<h4 style="text-align: center;">Input File Structure</h4>
+<div style="text-align: center;">
+<pre style="display: inline-block; background: none; border: none; padding: 0; margin: 0 auto 20px auto; text-align: left;"><code>time   f   theta   theta_dot
+----------------------------
+t0     f0  θ0      θ̇0         &lt;-- Initial Condition (1 line)
+t1     f1  θ1      θ̇1         ┐
+...    ... ...     ...        │ Integration Data (1,000 lines)
+t1000  ... ...     ...        ┘
+----------------------------
+(Repeats for all 40 initial conditions = 40,040 lines total)</code></pre>
+</div>
 
                         <h4>Python packages & ML model</h4>
                         <pre><code><span class="c"># Packages</span>
@@ -877,6 +887,79 @@ model = <span class="f">load_model</span>(model_path)</code></pre>
                     </div>
                 </div>
 
+                <!-- TYPE OF RESSONANCE TAB -->
+                <div id="ex-resonance" class="side-tab-panel">
+                    <div class="example-block">
+                        <h3>Example 5: Type of Ressonance</h3>
+                        <p>This script identifies the type of spin-orbit resonance $(p:q)$ and plots the evolution of the angles $\theta$ and $\psi = pf - q\theta$ as a function of the true anomaly $f$.</p>
+
+                        <h4>Packages &amp; Initial Conditions</h4>
+                        <pre><code><span class="c"># Packages</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.integrate <span class="k">import</span> solve_ivp
+<span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
+
+<span class="c"># Initial Conditions</span>
+omega = <span class="n">0.3</span>
+eccentricity = [<span class="n">0.172</span>]
+Thetadot = [<span class="n">2.779</span>]
+f0 = <span class="n">0.</span>
+x0 = <span class="n">0.</span>
+p = <span class="n">11</span>
+q = <span class="n">4</span>
+tempo_de_integracao = <span class="n">2.</span>*np.pi</code></pre>
+
+                        <h4>Integration &amp; Plot</h4>
+                        <pre><code><span class="c"># ODE of the model</span>
+<span class="k">def</span> <span class="f">model</span>(t, IC, e, omega):
+    x, f, x_dot = IC
+
+    r = (<span class="n">1</span> - e**<span class="n">2</span>) / (<span class="n">1</span> + e * np.<span class="f">cos</span>(f))
+    dxdt = x_dot
+    dfdt = ((<span class="n">1</span> + e * np.<span class="f">cos</span>(f))**<span class="n">2</span>) / ((<span class="n">1</span> - e**<span class="n">2</span>)**(<span class="n">3</span> / <span class="n">2</span>))
+    x_dot_dt = ((omega**<span class="n">2</span>) / (<span class="n">2</span> * r**<span class="n">3</span>)) * np.<span class="f">sin</span>(<span class="n">2</span> * (f - x))
+
+    <span class="k">return</span> [dxdt, dfdt, x_dot_dt]
+
+<span class="c"># Creating the variable lists</span>
+time = []
+f = []
+theta = []
+theta_dot = []
+
+<span class="c"># Generate time points for at least n output points</span>
+t_eval = np.<span class="f">linspace</span>(<span class="n">0</span>, tempo_de_integracao, <span class="n">360</span>)
+
+<span class="c"># Integrate the model</span>
+<span class="k">for</span> i, (e, vx0) <span class="k">in</span> <span class="f">enumerate</span>(<span class="f">zip</span>(eccentricity, Thetadot)):
+    initial_conditions_vector = [x0, f0, vx0]
+    t_span = (<span class="n">0.0</span>, tempo_de_integracao)
+    solution = <span class="f">solve_ivp</span>(model, t_span, initial_conditions_vector, args=(e, omega), method=<span class="s">'Radau'</span>, atol=<span class="n">1e-12</span>, rtol=<span class="n">1e-12</span>, t_eval=t_eval)
+
+    f = solution.y[<span class="n">1</span>]
+    theta = solution.y[<span class="n">0</span>]
+    psi = p*f - q*theta
+
+    <span class="c"># Generate plot</span>
+    fig, (ax1, ax2) = plt.<span class="f">subplots</span>(<span class="n">2</span>, <span class="n">1</span>)
+    
+    ax1.<span class="f">plot</span>(f / (<span class="n">2.</span> * np.pi), theta / (<span class="n">2.</span> * np.pi), <span class="s">'.'</span>, color=<span class="s">'black'</span>, linewidth=<span class="n">1</span>)
+    ax1.<span class="f">set_ylabel</span>(<span class="s">r'$\theta \ (2\pi\ \mathrm{unit})$'</span>, fontsize=<span class="n">12</span>)
+    
+    ax2.<span class="f">plot</span>(f / (<span class="n">2.</span> * np.pi), psi / (<span class="n">2.</span> * np.pi), <span class="s">'.'</span>, color=<span class="s">'gray'</span>, linewidth=<span class="n">1</span>)
+    ax2.<span class="f">set_ylabel</span>(<span class="s">r'$\psi \ (2\pi \ \mathrm{unit})$'</span>, fontsize=<span class="n">12</span>)
+    ax2.<span class="f">set_xlabel</span>(<span class="s">r'$f \ (2\pi \ \mathrm{unit})$'</span>, fontsize=<span class="n">12</span>)
+
+    plt.<span class="f">savefig</span>(<span class="s">f'Evolution_of_Psi.png'</span>)
+    plt.<span class="f">close</span>()</code></pre>
+
+                        <div class="image-container-single">
+                            <img src="Figures/Evolution_of_Psi.png" alt="Evolution of Theta and Psi">
+                            <div class="image-caption">Evolution of $\theta$ and $\psi$ for the spin-orbit resonance 11:4</div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -913,3 +996,4 @@ model = <span class="f">load_model</span>(model_path)</code></pre>
     </script>
 </body>
 </html>
+```[cite: 1]
