@@ -71,12 +71,11 @@ Othon C. Winter, Tiago F. L. L. Pinheiro, Giovana Ramon, Lucas S. Pereira</li>
 
 ### `Published Papers
 
-        Winter, O. C.; Pinheiro, T. F. L. L.; Ramon, G.; Pereira, L. S.; Callegari, N.
-        On the spin-orbit phase-space of an artificial satellite.
-        European Physical Journal -- Special Topics</em>, 2025.
-        DOI: <a href="https://doi.org/10.1140/epjs/s11734-025-01868-6"
-        10.1140/epjs/s11734-025-01868-6.
+Winter, O. C.; Pinheiro, T. F. L. L.; Ramon, G.; Pereira, L. S.; Callegari, N.
+On the spin-orbit phase-space of an artificial satellite.
+European Physical Journal -- Special Topics, 2025.
+DOI: 10.1140/epjs/s11734-025-01868-6.
 
-        Ramon, G.; Pinheiro, T. F. L. L.; Pereira, L. S.; Winter, O. C.<br>
-        PoincAIré: Classification Learning of Spin-Orbit Dynamical Structures via Poincaré Surface of Section.
-        Nonlinear Dynamics</em> (Submitted).
+Ramon, G.; Pinheiro, T. F. L. L.; Pereira, L. S.; Winter, O. C.<br>
+PoincAIré: Classification Learning of Spin-Orbit Dynamical Structures via Poincaré Surface of Section.
+Nonlinear Dynamics</em> (Submitted).
