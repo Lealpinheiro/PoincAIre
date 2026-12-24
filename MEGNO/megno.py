@@ -1,3 +1,9 @@
+##################
+#  MEGNO         #
+##################
+# Lucas Soares, Tiago Francisco, Giovana Ramon, Othon Winter
+# Python3
+
 import numpy as np
 import matplotlib
 import os
