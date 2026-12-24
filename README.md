@@ -63,37 +63,19 @@ make
 
 Contains the HTML source code for the project's GitHub website.
 
-```html
-<p style="margin-top: 0;">
-    We are part of the <strong>Grupo de Dinâmica Orbital e Planetologia (GDOP)</strong>
-    at <strong>São Paulo State University (UNESP)</strong>.
-</p>
+### `Research Team
+    We are part of the <strong>Grupo de Dinâmica Orbital e Planetologia (GDOP) at São Paulo State University (UNESP)
 
-<ul>
-    <li>Othon C. Winter</li>
-    <li>Tiago F. L. L. Pinheiro</li>
-    <li>Giovana Ramon</li>
-    <li>Lucas S. Pereira</li>
-</ul>
+Othon C. Winter, Tiago F. L. L. Pinheiro, Giovana Ramon, Lucas S. Pereira</li>
 
-<div class="section-block">
-    <h2>Published Papers</h2>
+### `Published Papers
 
-    <p style="font-family: inherit;">
-        Winter, O. C.; Pinheiro, T. F. L. L.; Ramon, G.; Pereira, L. S.; Callegari, N.<br>
-        On the spin-orbit phase-space of an artificial satellite.<br>
-        <em>European Physical Journal -- Special Topics</em>, 2025.<br>
+        Winter, O. C.; Pinheiro, T. F. L. L.; Ramon, G.; Pereira, L. S.; Callegari, N.
+        On the spin-orbit phase-space of an artificial satellite.
+        European Physical Journal -- Special Topics</em>, 2025.
         DOI: <a href="https://doi.org/10.1140/epjs/s11734-025-01868-6"
-        style="color: var(--accent-soft);">
-        10.1140/epjs/s11734-025-01868-6</a>
-    </p>
+        10.1140/epjs/s11734-025-01868-6.
 
-    <p style="font-family: inherit; margin-top: 15px;">
         Ramon, G.; Pinheiro, T. F. L. L.; Pereira, L. S.; Winter, O. C.<br>
-        PoincAIré: Classification Learning of Spin-Orbit Dynamical Structures via Poincaré Surface of Section.<br>
-        <em>Nonlinear Dynamics</em> (Submitted).
-    </p>
-</div>
-```
-        </div>
-
+        PoincAIré: Classification Learning of Spin-Orbit Dynamical Structures via Poincaré Surface of Section.
+        Nonlinear Dynamics</em> (Submitted).
