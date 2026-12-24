@@ -21,7 +21,7 @@ This folder contains the datasets used to train and evaluate the machine learnin
 
 ### `Examples/`
 
-Contains example Python scripts demonstrating how to use the trained machine learning models to classify dynamical regimes and identify spin–orbit resonances.
+Contains example of Python scripts demonstrating how to use the trained machine learning models to classify dynamical regimes and identify spin–orbit resonances.
 
 ### `Figures/`
 
