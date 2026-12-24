@@ -64,7 +64,8 @@ make
 Contains the HTML source code for the project's GitHub website.
 
 ### `Research Team
-    We are part of the <strong>Grupo de Dinâmica Orbital e Planetologia (GDOP) at São Paulo State University (UNESP)
+
+We are part of the Grupo de Dinâmica Orbital e Planetologia (GDOP) at São Paulo State University (UNESP)
 
 Othon C. Winter, Tiago F. L. L. Pinheiro, Giovana Ramon, Lucas S. Pereira</li>
 
