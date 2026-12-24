@@ -4,7 +4,7 @@
 # Tiago Francisco, Giovana Ramon, Lucas Soares, Othon Winter
 # Data: 07/2025
 # Python3
-# Read me: This code trains the best-performing XGBoost model to predict the dynamical regime from the initial conditions on the PSS map.
+# Read me: This code trains the best performing XGBoost model to predict the dynamical regime from the initial conditions on the PSS map.
 # Legend:
 # chaos: chaotic class
 # open: circulation class
