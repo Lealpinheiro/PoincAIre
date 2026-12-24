@@ -23,7 +23,7 @@ This folder contains the datasets used to train and evaluate the machine learnin
 
 Contains example of Python scripts demonstrating how to use the trained machine learning models to classify dynamical regimes and identify spin–orbit resonances.
 
-### `Figures/`
+### Figures/`
 
 Contains the figures used on the GitHub project website.
 
@@ -63,13 +63,13 @@ make
 
 Contains the HTML source code for the project's GitHub website.
 
-### `Research Team
+### Research Team
 
 We are part of the Grupo de Dinâmica Orbital e Planetologia (GDOP) at São Paulo State University (UNESP)
 
 Othon C. Winter, Tiago F. L. L. Pinheiro, Giovana Ramon, Lucas S. Pereira</li>
 
-### `Published Papers
+### Published Papers
 
 Winter, O. C.; Pinheiro, T. F. L. L.; Ramon, G.; Pereira, L. S.; Callegari, N.
 On the spin-orbit phase-space of an artificial satellite.
