@@ -5,7 +5,11 @@
 # Data: 07/2025
 # Python3
 # Read me: This code creates an ML model to classify curves in PPS maps
-# using CNN and given hyperparameter
+# using CNN and given hyperparameter.
+# Legend:
+# chaos: chaotic class
+# open: circulation class
+# close: resonant class
 
 # -----------------------
 # Packages
